@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14.0" stylesheets="@style.css" styleClass="root-pane"
+      xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="com.example.lab14.HelloController">
+    <padding>
+        <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
+    </padding>
+
+    <!-- Красивая шапка -->
+    <VBox spacing="4.0" styleClass="header-box">
+        <Label text="🎬 Каталог фильмов" styleClass="header-title"/>
+        <Label text="Интерактивный поиск по названию и фильтрация по жанрам • Вариант 6" styleClass="header-subtitle"/>
+    </VBox>
+
+    <!-- Карточка поиска и фильтрации -->
+    <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="card-panel">
+        <Label text="🔍 Поиск:" styleClass="field-label"/>
+        <TextField fx:id="txtSearch" promptText="Введите название фильма..."
+                   accessibleText="Поле поиска фильма по названию" HBox.hgrow="ALWAYS"/>
+
+        <Label text="🎭 Жанр:" styleClass="field-label"/>
+        <ComboBox fx:id="cmbGenreFilter" prefWidth="170.0" accessibleText="Фильтр по жанру"/>
+
+        <Button fx:id="btnReset" text="Сбросить" onAction="#onResetFilters"
+                styleClass="btn-secondary" accessibleText="Сбросить поиск и фильтр"/>
+    </HBox>
+
+    <!-- Таблица фильмов -->
+    <TableView fx:id="tableMovies" VBox.vgrow="ALWAYS" accessibleText="Таблица списка фильмов">
+        <columns>
+            <TableColumn fx:id="colTitle" text="Название фильма" prefWidth="340.0"/>
+            <TableColumn fx:id="colGenre" text="Жанр" prefWidth="160.0"/>
+            <TableColumn fx:id="colYear" text="Год выпуска" prefWidth="110.0"/>
+            <TableColumn fx:id="colRating" text="Рейтинг ⭐" prefWidth="110.0"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+    <!-- Карточка добавления и удаления -->
+    <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="card-panel">
+        <TextField fx:id="txtTitle" promptText="Название фильма" prefWidth="210.0" accessibleText="Название нового фильма"/>
+        <ComboBox fx:id="cmbGenreInput" promptText="Жанр" prefWidth="145.0" accessibleText="Жанр нового фильма"/>
+        <TextField fx:id="txtYear" promptText="Год (1895-2030)" prefWidth="125.0" accessibleText="Год выпуска"/>
+        <TextField fx:id="txtRating" promptText="Рейтинг (0-10)" prefWidth="115.0" accessibleText="Рейтинг фильма"/>
+        <Button text="+ Добавить" onAction="#onAddMovie" styleClass="btn-primary" accessibleText="Добавить фильм"/>
+        <Button fx:id="btnDelete" text="Удалить" onAction="#onDeleteMovie" styleClass="btn-danger" accessibleText="Удалить выбранный фильм"/>
+    </HBox>
+
+    <!-- Нижняя панель статуса и ошибок -->
+    <HBox spacing="15.0" alignment="CENTER_LEFT">
+        <Label fx:id="lblError" styleClass="error-label"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblStatus" styleClass="status-label"/>
+    </HBox>
+</VBox>
